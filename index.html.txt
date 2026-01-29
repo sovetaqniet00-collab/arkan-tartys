@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Тарих – Арқан тартыс PRO</title>
+<style>
+body { font-family: Arial; background:#f2f2f2; text-align:center; }
+h1 { margin:10px; }
+#question { font-size:22px; font-weight:bold; margin:15px; }
+.players { display:flex; justify-content:space-around; }
+.player { width:40%; }
+input { padding:8px; width:70%; }
+button { padding:8px 15px; margin-top:10px; }
+#rope { width:500px; height:20px; background:#8B4513; margin:30px auto; position:relative; }
+#marker { width:20px; height:20px; background:red; position:absolute; left:240px; }
+#info { font-size:18px; margin-top:10px; }
+.timer { color:red; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<h1>🏛️ ТАРИХ – АРҚАН ТАРТЫС PRO</h1>
+<div id="question"></div>
+<div id="info">⏱️ Уақыт: <span class="timer" id="time">5</span> сек</div>
+
+<div class="players">
+<div class="player">
+<h3>Ойыншы 1 (Ұпай: <span id="score1">0</span>)</h3>
+<input id="a1">
+<br><button onclick="answer(1)">Жауап беру</button>
+</div>
+
+<div class="player">
+<h3>Ойыншы 2 (Ұпай: <span id="score2">0</span>)</h3>
+<input id="a2">
+<br><button onclick="answer(2)">Жауап беру</button>
+</div>
+</div>
+
+<div id="rope"><div id="marker"></div></div>
+
+<script>
+const qs = [
+{q:"Қазақ хандығы құрылған жыл?",a:"1465"},
+{q:"Абылай хан ғасыры?",a:"18"},
+{q:"Алтын Орданы құрған?",a:"Бату"},
+{q:"Қазақстан тәуелсіздігі?",a:"1991"}
+];
+
+let i=0, pos=240, s1=0, s2=0, t=5, timer;
+const q=document.getElementById("question"), m=document.getElementById("marker");
+
+function load(){
+q.innerText="Сұрақ: "+qs[i].q;
+t=5; document.getElementById("time").innerText=t;
+clearInterval(timer);
+timer=setInterval(()=>{
+t--; document.getElementById("time").innerText=t;
+if(t==0){ i=(i+1)%qs.length; load(); }
+},1000);
+}
+load();
+
+function answer(p){
+const val=document.getElementById("a"+p).value.toLowerCase();
+if(val===qs[i].a.toLowerCase()){
+if(p==1){pos-=30; s1++;} else {pos+=30; s2++;}
+}
+document.getElementById("score1").innerText=s1;
+document.getElementById("score2").innerText=s2;
+m.style.left=pos+"px";
+i=(i+1)%qs.length; load();
+if(pos<=0){alert("🏆 Ойыншы 1 жеңді!"); location.reload();}
+if(pos>=480){alert("🏆 Ойыншы 2 жеңді!"); location.reload();}
+}
+</script>
+
+</body>
+</html>
